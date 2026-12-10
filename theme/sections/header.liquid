@@ -1,54 +1,120 @@
-<header>
-  <h2 class="header__title">
-    {{ shop.name | link_to: routes.root_url }}
-  </h2>
+<header class="header">
+  <a class="header__logo" href="{{ routes.root_url }}">
+    <span class="overstrykning">{{ shop.name }}</span>
+  </a>
 
-  <div class="header__menu">
+  {% capture menu_links %}
     {% for link in section.settings.menu.links %}
-      {{ link.title | link_to: link.url }}
+      <a href="{{ link.url }}" {% if link.active %}aria-current="page"{% endif %}>{{ link.title }}</a>
     {% endfor %}
-  </div>
+  {% endcapture %}
 
-  <div class="header__icons">
-    {% if shop.customer_accounts_enabled %}
-      {{ 'icon-account.svg' | inline_asset_content | link_to: routes.account_url }}
-    {% endif %}
+  <nav class="header__menu">
+    {{ menu_links }}
+  </nav>
 
-    <a href="{{ routes.cart_url }}">
-      {% if cart.item_count > 0 %}
-        <sup>{{ cart.item_count }}</sup>
-      {% endif %}
+  {% # details öppnar och stänger mobilmenyn utan JavaScript %}
+  <details class="header__mobile-menu">
+    <summary>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+      Meny
+    </summary>
+    <nav>
+      {{ menu_links }}
+    </nav>
+  </details>
 
-      {{ 'icon-cart.svg' | inline_asset_content }}
-    </a>
-  </div>
+  <a class="header__cart" href="{{ routes.cart_url }}">
+    {{ 'icon-cart.svg' | inline_asset_content }}
+    Varukorg ({{ cart.item_count }})
+  </a>
 </header>
 
 {% stylesheet %}
-  header {
-    height: 5rem;
+  .header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    gap: 8px 24px;
+    padding: 16px 0;
   }
-  header a {
-    position: relative;
+
+  .header a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
     text-decoration: none;
-    color: var(--color-foreground);
   }
-  header a sup {
-    position: absolute;
-    left: 100%;
-    overflow: hidden;
-    max-width: var(--page-margin);
+
+  .header__logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
   }
-  header svg {
-    width: 2rem;
-  }
-  header .header__menu,
-  header .header__icons {
+
+  .header__menu {
     display: flex;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0 24px;
+  }
+
+  .header nav a[aria-current='page'] {
+    text-decoration: underline;
+  }
+
+  .header__cart svg {
+    width: 24px;
+    /* ikonen är ritad i en 20px-ruta, så 1.7 blir ungefär 2px i 24px storlek */
+    stroke-width: 1.7;
+  }
+
+  .header__mobile-menu {
+    display: none;
+  }
+
+  .header__mobile-menu summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--papper);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .header__mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .header__mobile-menu svg {
+    width: 24px;
+  }
+
+  .header__mobile-menu nav {
+    display: flex;
+    flex-direction: column;
+    padding-top: 8px;
+  }
+
+  @media (max-width: 750px) {
+    .header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .header__menu {
+      display: none;
+    }
+
+    .header__mobile-menu {
+      display: block;
+    }
   }
 {% endstylesheet %}
 

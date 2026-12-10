@@ -1,39 +1,72 @@
-<footer>
-  <div class="footer__copyright">
-    &copy;
-    {{ 'now' | date: '%Y' }}
-    {{ shop.name | link_to: routes.root_url }}, {{ powered_by_link }}
-  </div>
+<footer class="footer full-width">
+  <div class="footer__content">
+    <div>
+      <p class="footer__name">{{ shop.name }}</p>
+      <p>Pussel med 1000 bitar, sorterade efter motiv.</p>
+      <p><a href="mailto:{{ shop.email }}">{{ shop.email }}</a></p>
+    </div>
 
-  <div class="footer__links">
-    {% for link in section.settings.menu.links %}
-      {{ link.title | link_to: link.url }}
-    {% endfor %}
-  </div>
-
-  <div class="footer__payment">
-    {% if section.settings.show_payment_icons %}
-      {% for type in shop.enabled_payment_types %}
-        {{ type | payment_type_svg_tag }}
+    <nav class="footer__links">
+      {% for link in section.settings.menu.links %}
+        <a href="{{ link.url }}">{{ link.title }}</a>
       {% endfor %}
+    </nav>
+
+    {% if section.settings.show_payment_icons %}
+      <div class="footer__payment">
+        {% for type in shop.enabled_payment_types %}
+          {{ type | payment_type_svg_tag }}
+        {% endfor %}
+      </div>
     {% endif %}
+
+    <p class="footer__copyright">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
   </div>
 </footer>
 
 {% stylesheet %}
-  footer {
+  /* footern går kant i kant, så innehållet läggs i samma rutnät som resten av sidan */
+  .footer {
+    display: grid;
+    grid-template-columns: var(--content-grid);
+    margin-top: 56px;
+    padding: 32px 0;
+    background: var(--papper);
+  }
+
+  .footer__content {
+    grid-column: 2;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    margin-top: 2rem;
+    gap: 24px 56px;
   }
-  footer a {
-    text-decoration: none;
-    color: var(--color-foreground);
+
+  .footer__name {
+    font-weight: 800;
   }
-  footer .footer__links,
-  footer .footer__payment {
+
+  .footer__links {
     display: flex;
-    gap: 1rem;
+    flex-direction: column;
+  }
+
+  .footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .footer__payment {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .footer__copyright {
+    flex-basis: 100%;
+    font-size: 15px;
+    color: var(--grafit);
   }
 {% endstylesheet %}
 

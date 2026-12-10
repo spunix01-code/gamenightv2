@@ -76,6 +76,31 @@ body {
   font-family: var(--font-primary--family);
   background-color: var(--color-background);
   color: var(--color-foreground);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+h1,
+h2 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+a {
+  color: var(--ink);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.overstrykning {
+  background: linear-gradient(transparent 52%, var(--overstrykning) 52%, var(--overstrykning) 92%, transparent 92%);
+  padding: 0 3px;
 }
 
 /** Section layout utilities */
