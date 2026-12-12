@@ -1,41 +1,43 @@
-{% comment %}
-  This section is used in the collection template to render collection page
-  listing all products within a collection.
+<div class="collection">
+  <h1>{{ collection.title }}</h1>
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/collection
-{% endcomment %}
+  {% if collection.description != blank %}
+    <div class="collection__description">{{ collection.description }}</div>
+  {% endif %}
 
-<h1>{{ collection.title }}</h1>
+  {% paginate collection.products by 12 %}
+    <div class="product-grid">
+      {% for product in collection.products %}
+        {% render 'product-card', product: product %}
+      {% else %}
+        <p>Det finns inga produkter i den här kollektionen än.</p>
+      {% endfor %}
+    </div>
 
-<div class="collection-products">
-  {% paginate collection.products by 20 %}
-    {% for product in collection.products %}
-      <div class="collection-product">
-        {% if product.featured_image %}
-          {% render 'image',
-            class: 'collection-product__image',
-            image: product.featured_image,
-            url: product.url,
-            width: 400,
-            height: 400,
-            crop: 'center'
-          %}
-        {% endif %}
-        <div class="collection-product__content">
-          <p>{{ product.title | escape | link_to: product.url }}</p>
-          <p>{{ product.price | money }}</p>
-        </div>
+    {% if paginate.pages > 1 %}
+      <div class="collection__pagination">
+        {{ paginate | default_pagination }}
       </div>
-    {% endfor %}
-
-    {{ paginate | default_pagination }}
+    {% endif %}
   {% endpaginate %}
 </div>
 
 {% stylesheet %}
-  .collection-products {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+  .collection {
+    padding-top: 24px;
+  }
+
+  .collection__description {
+    max-width: 70ch;
+    margin-top: 12px;
+  }
+
+  .collection .product-grid {
+    margin-top: 32px;
+  }
+
+  .collection__pagination {
+    margin-top: 32px;
   }
 {% endstylesheet %}
 

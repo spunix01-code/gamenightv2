@@ -25,6 +25,11 @@
 </footer>
 
 {% stylesheet %}
+  /* body är en flexkolumn, så auto trycker ner footern till botten på korta sidor */
+  .shopify-section-group-footer-group {
+    margin-top: auto;
+  }
+
   /* footern går kant i kant, så innehållet läggs i samma rutnät som resten av sidan */
   .footer {
     display: grid;

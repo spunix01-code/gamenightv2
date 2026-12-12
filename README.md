@@ -1,4 +1,4 @@
-# Spelkvällen
+# Gamenight
 
 En Shopify-butik som säljer pussel med 1000 bitar, sorterade efter motiv: berg och dalar, skog och vatten, hav och kust och blommor. Butiken ska ligga på gamenight.denken.se.
 
