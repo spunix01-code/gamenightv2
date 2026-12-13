@@ -9,12 +9,29 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "hello-world",
-      "settings": {}
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "heading": "Pussel för långa kvällar",
+        "text": "Tusen bitar med fjäll, skog, hav och blommor att lägga i lugn och ro.",
+        "image": "shopify://shop_images/puzzle-2.webp",
+        "button_label": "Se alla pussel",
+        "button_link": "shopify://collections/alla-pussel",
+        "second_button_label": "Välj motiv",
+        "second_button_link": "/collections"
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Nya pussel",
+        "collection": "alla-pussel",
+        "products_to_show": 4
+      }
     }
   },
   "order": [
-    "main"
+    "hero",
+    "featured"
   ]
 }

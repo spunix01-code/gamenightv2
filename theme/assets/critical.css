@@ -103,6 +103,23 @@ summary:focus-visible {
   padding: 0 3px;
 }
 
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--papper);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button--secondary {
+  background: var(--papper);
+  color: var(--ink);
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
