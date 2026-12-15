@@ -1,45 +1,113 @@
-{% comment %}
-  This section is used in the product template to render product page with
-  media, content, and add-to-cart form.
+<div class="product">
+  <div class="product__images">
+    {% for image in product.images %}
+      {{ image | image_url: width: 1200 | image_tag: alt: image.alt }}
+    {% endfor %}
+  </div>
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/product
-{% endcomment %}
+  <div class="product__info">
+    <h1>{{ product.title }}</h1>
 
-<div class="product-images">
-  {% for image in product.images %}
-    {% render 'image', class: 'product-image', image: image %}
-  {% endfor %}
+    <p class="product__price">
+      {% if product.compare_at_price > product.price %}
+        <s>{{ product.compare_at_price | money }}</s>
+      {% endif %}
+      {{ product.price | money }}
+    </p>
+
+    {% form 'product', product, class: 'product__form' %}
+      {% assign current_variant = product.selected_or_first_available_variant %}
+
+      {% if product.has_only_default_variant %}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+      {% else %}
+        <div>
+          <label for="variant">Välj variant</label>
+          <select id="variant" name="id">
+            {% for variant in product.variants %}
+              <option value="{{ variant.id }}" {% if variant == current_variant %}selected{% endif %}>
+                {{ variant.title }} – {{ variant.price | money }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+      {% endif %}
+
+      <div>
+        <label for="quantity">Antal</label>
+        <input id="quantity" type="number" name="quantity" min="1" value="1">
+      </div>
+
+      {% if current_variant.available %}
+        <button class="button" type="submit">Lägg i varukorgen</button>
+      {% else %}
+        <button class="button" type="submit" disabled>Slut i lager</button>
+      {% endif %}
+    {% endform %}
+
+    <div class="product__description">{{ product.description }}</div>
+  </div>
 </div>
 
-<div class="product-info">
-  <h1>{{ product.title }}</h1>
-  <p>{{ product.price | money }}</p>
-  <p>{{ product.description }}</p>
-</div>
+{% stylesheet %}
+  .product {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 56px;
+    padding-top: 24px;
+  }
 
-<div class="product-form">
-  {% form 'product', product %}
-    {% assign current_variant = product.selected_or_first_available_variant %}
+  .product__images {
+    display: grid;
+    gap: 16px;
+  }
 
-    <select name="id">
-      {% for variant in product.variants %}
-        <option
-          value="{{ variant.id }}"
-          {% if variant == current_variant %}
-            selected="selected"
-          {% endif %}
-        >
-          {{ variant.title }} - {{ variant.price | money }}
-        </option>
-      {% endfor %}
-    </select>
+  .product__images img {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+  }
 
-    <input type="text" name="quantity" min="1" value="1">
+  .product__info h1 {
+    font-size: 40px;
+  }
 
-    <input type="submit" value="Add to cart">
-    {{ form | payment_button }}
-  {% endform %}
-</div>
+  .product__price {
+    margin-top: 12px;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .product__price s {
+    color: var(--grafit);
+    font-weight: 400;
+  }
+
+  .product__form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .product__form input[type='number'] {
+    width: 96px;
+  }
+
+  .product__description {
+    max-width: 70ch;
+    margin-top: 32px;
+  }
+
+  @media (max-width: 750px) {
+    .product {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {

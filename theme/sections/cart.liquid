@@ -1,33 +1,141 @@
-{% comment %}
-  This section is used in the cart template to render /cart page with an
-  overview of the items in customer's cart.
+<div class="cart">
+  {% if cart.item_count == 0 %}
+    <h1>Varukorgen är tom</h1>
+    <p class="cart__empty"><a href="{{ routes.collections_url }}/alla-pussel">Se alla pussel</a></p>
+  {% else %}
+    <h1>Varukorg</h1>
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/cart
-{% endcomment %}
+    <form action="{{ routes.cart_url }}" method="post">
+      <ul class="cart__items">
+        {% for item in cart.items %}
+          <li class="cart__item">
+            <a href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+              {{ item.image | image_url: width: 240, height: 240, crop: 'center' | image_tag: alt: '' }}
+            </a>
 
-<h1>{{ 'cart.title' | t }}</h1>
+            <div>
+              <a class="cart__title" href="{{ item.url }}">{{ item.product.title }}</a>
+              {% unless item.product.has_only_default_variant %}
+                <p class="cart__variant">{{ item.variant.title }}</p>
+              {% endunless %}
+              <p>{{ item.final_price | money }}/st</p>
+            </div>
 
-<form action="{{ routes.cart_url }}" method="post">
-  <table>
-    {% for item in cart.items %}
-      <tr>
-        <td>
-          {% render 'image', image: item.image, url: item.url %}
-        </td>
-        <td>
-          <p>{{ item.product.title }}</p>
-          {{ 'cart.remove' | t | link_to: item.url_to_remove }}
-        </td>
-        <td>
-          <input type="text" name="updates[]" value="{{ item.quantity }}">
-          <input type="submit" value="{{ 'cart.update' | t }}">
-        </td>
-      </tr>
-    {% endfor %}
-  </table>
+            <div>
+              <label for="quantity-{{ forloop.index }}">Antal</label>
+              <input id="quantity-{{ forloop.index }}" type="number" name="updates[]" min="0" value="{{ item.quantity }}">
+              <p><a href="{{ item.url_to_remove }}">Ta bort</a></p>
+            </div>
 
-  <input type="submit" name="checkout" value="{{ 'cart.checkout' | t }}">
-</form>
+            <p class="cart__line-price">{{ item.final_line_price | money }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+
+      <div class="cart__summary">
+        <p class="cart__total">Totalt {{ cart.total_price | money }}</p>
+
+        <div class="cart__buttons">
+          <button class="button button--secondary" type="submit">Uppdatera varukorgen</button>
+          <button class="button" type="submit" name="checkout">Gå till kassan</button>
+        </div>
+      </div>
+    </form>
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .cart {
+    padding-top: 24px;
+  }
+
+  .cart__empty {
+    margin-top: 16px;
+  }
+
+  .cart__items {
+    display: grid;
+    gap: 16px;
+    margin-top: 32px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cart__item {
+    display: grid;
+    grid-template-columns: 120px 1fr auto auto;
+    align-items: start;
+    gap: 24px;
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--papper);
+  }
+
+  .cart__item img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .cart__title {
+    font-weight: 700;
+  }
+
+  .cart__variant {
+    color: var(--grafit);
+    font-size: 15px;
+  }
+
+  .cart__item input[type='number'] {
+    width: 80px;
+  }
+
+  .cart__item a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .cart__line-price {
+    font-weight: 700;
+  }
+
+  .cart__summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    margin-top: 32px;
+  }
+
+  .cart__total {
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .cart__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 750px) {
+    .cart__item {
+      grid-template-columns: 96px 1fr;
+      gap: 16px;
+    }
+
+    .cart__summary {
+      align-items: flex-start;
+    }
+
+    .cart__buttons {
+      justify-content: flex-start;
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
