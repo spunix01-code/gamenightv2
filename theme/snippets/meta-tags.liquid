@@ -86,18 +86,28 @@
 >
 
 {%- liquid
-  # Shopify skickar en engelsk titel för varukorgen
+  # Shopify skickar engelska titlar för varukorgen, sök och 404, och ingen alls för lösenordssidan
   assign title = page_title
-  if request.page_type == 'cart'
-    assign title = 'Varukorg'
-  endif
+  case request.page_type
+    when 'cart'
+      assign title = 'Varukorg'
+    when 'search'
+      assign title = 'Sök'
+      if search.performed
+        assign title = 'Sökresultat för "' | append: search.terms | append: '"'
+      endif
+    when '404'
+      assign title = 'Sidan finns inte'
+    when 'password'
+      assign title = shop.name
+  endcase
 -%}
 
 <title>
-  {{ title }}
+  {{ title | escape }}
   {%- if current_tags %} &ndash; taggat "{{ current_tags | join: ', ' }}"{% endif -%}
   {%- if current_page != 1 %} &ndash; sida {{ current_page }}{% endif -%}
-  {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  {%- unless title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
 </title>
 
 <link

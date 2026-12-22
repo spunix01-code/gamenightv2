@@ -1,19 +1,23 @@
-{% comment %}
-  This section is used in the 404 template to render page shown when customers
-  enter an invalid store URL.
+<div class="not-found">
+  <h1>Sidan finns inte</h1>
+  <p>Adressen kan vara felstavad, eller så har sidan tagits bort.</p>
+  <a class="button" href="{{ routes.collections_url }}/alla-pussel">Se alla pussel</a>
+</div>
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/404
-{% endcomment %}
+{% stylesheet %}
+  .not-found h1 + p {
+    margin-top: 12px;
+  }
 
-<h1>{{ '404.title' | t }}</h1>
+  .not-found {
+    max-width: 600px;
+    padding: 72px 0;
+  }
 
-<p>
-  {{ '404.not_found' | t }}
-</p>
-
-<a href="{{ routes.collections_url }}/alla-pussel">
-  {{ '404.back_to_shopping' | t }}
-</a>
+  .not-found .button {
+    margin-top: 24px;
+  }
+{% endstylesheet %}
 
 {% schema %}
 {

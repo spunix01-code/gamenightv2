@@ -1,0 +1,33 @@
+{% # Metafältet sätts av app/index.js, så banderollen följer rean utan att temat behöver ändras %}
+{% if shop.metafields.custom.regnrea_aktiv.value %}
+  <div class="rain-banner">
+    <p>
+      <span class="overstrykning">Regnvädersrea.</span> Alla pussel 15 % billigare så länge det regnar i Stockholm.
+    </p>
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  /* Bakgrunden går kant i kant medan texten följer sidans innerbredd */
+  .rain-banner {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: var(--content-grid);
+    background: var(--papper);
+    border-bottom: 1px solid var(--linje);
+  }
+
+  .rain-banner p {
+    grid-column: 2;
+    margin: 0;
+    padding: 12px 0;
+    font-size: 16px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Regnbanderoll",
+  "settings": []
+}
+{% endschema %}
