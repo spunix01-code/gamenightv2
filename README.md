@@ -14,7 +14,8 @@ Temat bygger på Shopifys Skeleton-tema och ligger i `theme/`. Allt innehåll, a
 - `sections/hero.liquid` och `sections/featured-collection.liquid` bygger startsidan.
 - `sections/rain-banner.liquid` visar banderollen medan rean pågår. Den läser metafältet `custom.regnrea_aktiv` på butiken.
 - `snippets/product-card.liquid` är produktkortet som används på startsidan, kollektionssidorna och i sök.
-- Lösenordssidan, 404 och sök är omskrivna på svenska.
+- 404, sök och temats lösenordssida är omskrivna på svenska. Butiken är en dev-butik, så utloggade besökare ser Shopifys egen lösenordssida. Temats version syns på `/password` när man redan är inne i butiken.
+Eftersom jag inte kan ändra i en dev-butik till min egna lösenordssida så kan du se den här när du är inloggad: https://gamenight.denken.se/password
 - Google Tag Manager ligger i `layout/theme.liquid`. GA4-taggen ligger i GTM, inte i koden.
 
 Starta temat lokalt med Shopify CLI:
